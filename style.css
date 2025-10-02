@@ -1,0 +1,272 @@
+/* Import a modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4 60%, #fad390);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  animation: fadeIn 1.2s ease-in forwards;
+}
+
+/* ================= HEADER ================= */
+header {
+  text-align: center;
+  padding: 40px 20px;
+  background: linear-gradient(90deg, #ff6f61, #ff9671, #ff6f61);
+  background-size: 200% 200%;
+  animation: gradientFlow 6s infinite alternate;
+  color: white;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  animation: float 3s ease-in-out infinite;
+}
+
+header p {
+  margin-top: 10px;
+  font-size: 1.1rem;
+  font-weight: 300;
+  opacity: 0.9;
+}
+
+/* ================= SEARCH SECTION ================= */
+.search-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 30px 0;
+  animation: fadeUp 1s ease-in-out;
+}
+
+.search-section input {
+  padding: 12px 15px;
+  width: 320px;
+  border: none;
+  border-radius: 12px 0 0 12px;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.search-section button {
+  padding: 12px 20px;
+  border: none;
+  background: #ff6f61;
+  color: white;
+  font-weight: bold;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 0 12px 12px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: 0.3s;
+}
+
+.search-section button:hover {
+  background: #e63946;
+  transform: scale(1.05);
+}
+
+/* ================= RECIPES GRID ================= */
+.recipe-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Recipe Card */
+.recipe-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  backdrop-filter: blur(15px);
+  box-shadow: 0px 8px 25px rgba(0,0,0,0.15), 
+              inset 0px 2px 8px rgba(255,255,255,0.3);
+  transition: all 0.35s ease;
+  transform: translateY(20px);
+  opacity: 0;
+  animation: cardFadeIn 0.8s ease forwards;
+}
+
+.recipe-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0px 15px 35px rgba(0,0,0,0.25), 
+              inset 0px 2px 10px rgba(255,255,255,0.4);
+}
+
+/* Card Image */
+.recipe-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  transition: transform 0.4s ease;
+}
+
+.recipe-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Card Info */
+.recipe-info {
+  padding: 18px;
+  text-align: center;
+  color: #fff;
+}
+
+.recipe-info h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Fancy Button */
+.recipe-info a {
+  display: inline-block;
+  margin-top: 14px;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #ff6f61, #ff9671);
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: all 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.recipe-info a:hover {
+  background: linear-gradient(135deg, #e63946, #ff6f61);
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+}
+
+/* Ripple Hover Effect */
+.recipe-info a::after {
+  content: "";
+  position: absolute;
+  width: 300%;
+  height: 300%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  transition: transform 0.5s ease;
+  z-index: 0;
+}
+
+.recipe-info a:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.recipe-info a span {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientFlow {
+  from { background-position: left; }
+  to { background-position: right; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes cardFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* Loading Text */
+.loading {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: #fff;
+  margin-top: 30px;
+  animation: fadePulse 1.5s infinite;
+}
+
+/* Animated dots */
+.loading span {
+  display: inline-block;
+  animation: bounce 1.5s infinite;
+}
+
+.loading span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loading span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Animations */
+@keyframes fadePulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-6px); }
+}
+/* ================= POPUP MESSAGE ================= */
+.popup {
+  position: fixed;
+  top: 20px;
+  right: -400px; /* hidden by default */
+  background: linear-gradient(135deg, #ff6f61, #ff9671);
+  color: white;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+  transition: right 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+  z-index: 1000;
+}
+
+.popup.show {
+  right: 20px;
+  opacity: 1;
+}
